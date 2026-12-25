@@ -189,8 +189,11 @@
             </div>
 
             <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" role="tablist">
-                <button onclick="selectFamilyTab('vovo_f')" id="tab-vovo_f" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
-                    👵 Vovó
+                <button onclick="selectFamilyTab('vovo_biu')" id="tab-vovo_biu" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👵 Vovó Biu
+                </button>
+                <button onclick="selectFamilyTab('vovo_janice')" id="tab-vovo_janice" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👵 Vovó Janice
                 </button>
                 <button onclick="selectFamilyTab('vovo_m')" id="tab-vovo_m" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
                     👴 Vovô
@@ -212,6 +215,10 @@
                 <div class="w-16 h-1.5 bg-warm-yellow rounded-full mx-auto"></div>
                 <p id="tabMessage" class="text-base sm:text-lg text-cocoa-light leading-relaxed max-w-2xl mx-auto whitespace-pre-line"></p>
                 <p id="tabSign" class="text-sm font-bold text-terracotta pt-1"></p>
+                <button id="copyPersonalLink" type="button" onclick="copyPersonalLink()" class="inline-flex items-center justify-center gap-2 bg-cream hover:bg-peach-light text-cocoa border-2 border-peach/50 px-4 py-2 rounded-full font-bold text-sm transition">
+                    🔗 Copiar link desta mensagem
+                </button>
+                <p id="copyLinkFeedback" class="hidden text-sm font-bold text-mint">Link copiado! ✨</p>
             </div>
         </section>
 
@@ -619,10 +626,16 @@
          * 4. MENSAGENS PERSONALIZADAS (ABAS)
          * ========================================================= */
         const familyMessages = {
-            vovo_f: {
+            vovo_biu: {
                 emoji: '👵💗',
-                title: 'Para as nossas Vovós!',
-                message: 'Duas mulheres, duas histórias de muita luta, coragem e amor. Cada uma à sua maneira, vocês nos ensinam que força também é sinônimo de amor. Mulheres que enfrentaram a vida com determinação, criaram seus filhos com coragem e nunca deixaram de demonstrar o quanto o amor é capaz de transformar tudo.\n\nVovó Biu, sabemos o quanto você sonhou com esse momento e com a chegada de um netinho. Seu coração, que já transborda um dos amores mais puros que existem, agora terá um novo motivo para bater ainda mais forte.\n\nVovó Janice, sua determinação, sua energia e seu jeito único de encarar a vida serão inspirações para essa nova geração. Temos certeza de que não faltarão alegria, ensinamentos e histórias para contar!\n\nAgora, uma nova aventura começa para vocês também! Preparem os colos, os abraços, os mimos e, principalmente, muito amor. Nosso bebê terá a sorte de crescer cercado por duas mulheres incríveis, que são exemplos de força e amor.\n\nAmamos vocês e mal podemos esperar para ver o amor de vocês transbordar nesse novo capítulo da nossa família!',
+                title: 'Para a Vovó Biu!',
+                message: 'Duas mulheres, duas histórias de muita luta, coragem e amor. Cada uma à sua maneira, vocês nos ensinam que força também é sinônimo de amor.\n\nVovó Biu, sabemos o quanto você sonhou com esse momento e com a chegada de um netinho. Seu coração, que já transborda um dos amores mais puros que existem, agora terá um novo motivo para bater ainda mais forte.\n\nAgora, uma nova aventura começa para você também! Prepare os colos, os abraços, os mimos e, principalmente, muito amor. Nosso bebê terá a sorte de crescer cercado por uma mulher incrível, exemplo de força e amor.\n\nAmamos você e mal podemos esperar para ver o seu amor transbordar nesse novo capítulo da nossa família!',
+                sign: 'Com amor, do Dudu, da Miqueli e do seu futuro grãozinho! ❤️'
+            },
+            vovo_janice: {
+                emoji: '👵✨',
+                title: 'Para a Vovó Janice!',
+                message: 'Duas mulheres, duas histórias de muita luta, coragem e amor. Cada uma à sua maneira, vocês nos ensinam que força também é sinônimo de amor.\n\nVovó Janice, sua determinação, sua energia e seu jeito único de encarar a vida serão inspirações para essa nova geração. Temos certeza de que não faltarão alegria, ensinamentos e histórias para contar!\n\nAgora, uma nova aventura começa para você também! Prepare os colos, os abraços, os mimos e, principalmente, muito amor. Nosso bebê terá a sorte de crescer cercado por uma mulher incrível, exemplo de força e amor.\n\nAmamos você e mal podemos esperar para ver o seu amor transbordar nesse novo capítulo da nossa família!',
                 sign: 'Com amor, do Dudu, da Miqueli e do seu futuro grãozinho! ❤️'
             },
             vovo_m: {
@@ -651,9 +664,12 @@
             }
         };
 
-        function selectFamilyTab(key) {
+        let activeFamilyKey = 'vovo_biu';
+
+        function selectFamilyTab(key, updateLocation = true) {
             const data = familyMessages[key];
             if (!data) return;
+            activeFamilyKey = key;
 
             // Atualiza estilo das abas
             document.querySelectorAll('.family-tab').forEach(btn => {
@@ -676,6 +692,43 @@
             document.getElementById('tabTitle').textContent = data.title;
             document.getElementById('tabMessage').textContent = data.message;
             document.getElementById('tabSign').textContent = data.sign;
+
+            if (updateLocation) {
+                history.replaceState(null, '', `${location.pathname}${location.search}#${key}`);
+            }
+        }
+
+        function personalLink(key = activeFamilyKey) {
+            const url = new URL(location.href);
+            url.hash = key;
+            url.searchParams.delete('para');
+            return url.toString();
+        }
+
+        async function copyPersonalLink() {
+            const feedback = document.getElementById('copyLinkFeedback');
+            const link = personalLink();
+            try {
+                await navigator.clipboard.writeText(link);
+            } catch (e) {
+                const textarea = document.createElement('textarea');
+                textarea.value = link;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                textarea.remove();
+            }
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 2500);
+        }
+
+        function getLinkedFamilyKey() {
+            const hashKey = location.hash.replace('#', '');
+            const queryKey = new URL(location.href).searchParams.get('para');
+            const key = hashKey || queryKey;
+            return key && familyMessages[key] ? key : null;
         }
 
         /* =========================================================
@@ -862,8 +915,17 @@
         window.addEventListener('DOMContentLoaded', () => {
             initGestationBar();
             initWhatsAppLink();
-            selectFamilyTab('vovo_f');
+            const linkedKey = getLinkedFamilyKey();
+            selectFamilyTab(linkedKey || 'vovo_biu', false);
+            if (linkedKey) {
+                document.getElementById('familyMessageCard').scrollIntoView({ block: 'start' });
+            }
             renderBets();
+        });
+
+        window.addEventListener('hashchange', () => {
+            const linkedKey = getLinkedFamilyKey();
+            if (linkedKey) selectFamilyTab(linkedKey, false);
         });
     </script>
 </body>
