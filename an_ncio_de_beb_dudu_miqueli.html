@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Maior Sonho Está a Caminho! — Dudu & Miqueli 🍼✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (títulos) & Nunito (corpo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti para a explosão de alegria -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFF9F0',
+                        mint: '#8FC1B5',
+                        'mint-light': '#E2F2EE',
+                        babyblue: '#9EC5E5',
+                        'babyblue-light': '#E7F2FA',
+                        peach: '#F7C5A8',
+                        'peach-light': '#FDECE1',
+                        terracotta: '#D97B66',
+                        'terracotta-dark': '#C0624E',
+                        'warm-yellow': '#F6D58E',
+                        cocoa: '#4A3B32',
+                        'cocoa-light': '#756054',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF9F0;
+            color: #4A3B32;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(#E2F2EE 1.6px, transparent 1.6px);
+            background-size: 28px 28px;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Animações suaves de fundo */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-14px) rotate(4deg); }
+        }
+        @keyframes floatMedium {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(-5deg); }
+        }
+        @keyframes pulseSoft {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.12); opacity: 1; }
+        }
+
+        /* Animação do Papai na cadeira */
+        @keyframes dadRock {
+            0%, 100% { transform: rotate(-2.5deg) translateY(0px); }
+            50% { transform: rotate(2.5deg) translateY(-3px); }
+        }
+        @keyframes popFloat {
+            0% { transform: translateY(6px) scale(0.8); opacity: 0; }
+            30% { opacity: 1; transform: translateY(-2px) scale(1); }
+            80% { opacity: 1; transform: translateY(-16px) scale(1.05); }
+            100% { transform: translateY(-24px) scale(0.9); opacity: 0; }
+        }
+
+        /* Animação da Mamãe na correria */
+        @keyframes momBounce {
+            0%, 100% { transform: translateY(0px) translateX(0px); }
+            25% { transform: translateY(-5px) translateX(3px); }
+            50% { transform: translateY(0px) translateX(0px); }
+            75% { transform: translateY(-4px) translateX(-3px); }
+        }
+        @keyframes steam {
+            0% { transform: translateY(0) scaleX(1); opacity: 0.7; }
+            100% { transform: translateY(-10px) scaleX(1.3); opacity: 0; }
+        }
+
+        /* Modal / Aba Pop-in */
+        @keyframes fadeUp {
+            0% { transform: translateY(10px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+        .animate-float-medium { animation: floatMedium 4.5s ease-in-out infinite; }
+        .animate-pulse-soft { animation: pulseSoft 3s ease-in-out infinite; }
+        .animate-dad-rock { animation: dadRock 3.4s ease-in-out infinite; transform-origin: 120px 185px; }
+        .animate-mom-bounce { animation: momBounce 1.5s ease-in-out infinite; }
+        .animate-steam { animation: steam 1.8s ease-out infinite; }
+        .animate-pop-1 { animation: popFloat 3s ease-in-out infinite; }
+        .animate-pop-2 { animation: popFloat 3s ease-in-out infinite 1s; }
+        .animate-pop-3 { animation: popFloat 3s ease-in-out infinite 2s; }
+        .animate-fade-up { animation: fadeUp 0.35s ease-out forwards; }
+
+        /* Barra de progresso listrada */
+        .progress-stripe {
+            background-image: linear-gradient(
+                45deg,
+                rgba(255, 255, 255, 0.28) 25%,
+                transparent 25%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.28) 50%,
+                rgba(255, 255, 255, 0.28) 75%,
+                transparent 75%,
+                transparent
+            );
+            background-size: 1rem 1rem;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-peach selection:text-cocoa">
+
+    <!-- BOTÃO FLUTUANTE DE MÚSICA (Caixinha de música via Web Audio API) -->
+    <button
+        id="musicToggleBtn"
+        onclick="toggleMusic()"
+        aria-label="Ligar ou desligar música de fundo"
+        class="fixed top-4 right-4 z-50 flex items-center gap-2 bg-white/95 backdrop-blur-md hover:bg-mint-light text-cocoa border-2 border-mint/50 px-3.5 py-2 rounded-full shadow-lg transition-all duration-200 active:scale-95 cursor-pointer"
+    >
+        <span id="musicIcon" class="text-lg">🔇</span>
+        <span id="musicLabel" class="text-xs font-bold hidden sm:inline">Música: Off</span>
+    </button>
+
+    <!-- Elementos flutuantes decorativos de fundo -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+        <div class="absolute top-14 left-[5%] text-3xl animate-float-slow opacity-55">☁️</div>
+        <div class="absolute top-32 right-[7%] text-2xl animate-float-medium opacity-70">✨</div>
+        <div class="absolute top-[42%] left-[3%] text-2xl animate-pulse-soft opacity-45">💛</div>
+        <div class="absolute top-[58%] right-[4%] text-3xl animate-float-slow opacity-45">☁️</div>
+        <div class="absolute bottom-28 left-[9%] text-2xl animate-float-medium opacity-55">🌟</div>
+        <div class="absolute bottom-14 right-[11%] text-2xl animate-pulse-soft opacity-50">🤍</div>
+    </div>
+
+    <!-- Container Principal -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-10 sm:py-12 space-y-12 sm:space-y-16">
+
+        <!-- 1. HERO / APRESENTAÇÃO -->
+        <header class="text-center bg-white/90 backdrop-blur-sm rounded-[2rem] p-6 sm:p-10 shadow-xl shadow-cocoa/5 border-4 border-white">
+            <!-- Selo -->
+            <div class="inline-flex items-center gap-2 bg-mint-light text-cocoa px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-5 shadow-sm">
+                <span class="animate-pulse-soft">🍼</span>
+                <span>Chegando em breve • Dudu & Miqueli</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-bold text-cocoa leading-tight mb-4">
+                Depois de quase <span class="text-terracotta underline decoration-warm-yellow decoration-wavy decoration-4 underline-offset-4">8 anos juntos</span>...
+                <br class="hidden sm:block">
+                o maior sonho do Dudu e da Miqueli está a caminho!
+            </h1>
+
+            <p class="text-base sm:text-lg text-cocoa-light max-w-2xl mx-auto leading-relaxed mb-7">
+                Sim, família, <strong class="text-cocoa">estamos grávidos!</strong> 👶✨ Eu (Dudu) fiz esse cantinho com muito carinho pra dividir a notícia mais feliz das nossas vidas. A chegada desse neném deixou eu e a Miqueli radiantes!
+            </p>
+
+            <!-- Botão de Confete -->
+            <button
+                onclick="celebrate()"
+                class="group inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracotta-dark active:scale-95 text-white font-display font-semibold text-lg sm:text-xl px-8 py-4 rounded-full shadow-lg shadow-terracotta/30 transition-all duration-200 cursor-pointer"
+            >
+                <span>Soltar Confetes!</span>
+                <span class="text-2xl group-hover:rotate-12 transition-transform">🎉</span>
+            </button>
+            <p class="text-xs text-cocoa-light/80 mt-3">Clique quantas vezes quiser para comemorar com a gente! 😄</p>
+        </header>
+
+        <!-- 2. CENA ANIMADA: OS FUTUROS PAPAIS NO DIA A DIA -->
+        <section class="space-y-6">
+            <div class="text-center">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-mint bg-mint-light px-3 py-1 rounded-full">Bastidores reais</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-2">Os futuros papais no dia a dia</h2>
+                <p class="text-sm sm:text-base text-cocoa-light mt-1">Um retrato bem sincero de como está nossa rotina por aqui...</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Quadrinho 1: Dudu na cadeira -->
+                <div class="bg-white rounded-[2rem] p-5 sm:p-6 shadow-lg shadow-cocoa/5 border-2 border-peach/40 flex flex-col items-center text-center">
+                    <div class="w-full max-w-[260px] aspect-[4/3] bg-cream rounded-2xl mb-4 overflow-hidden relative border border-peach/30">
+                        <svg viewBox="0 0 240 190" class="w-full h-full" aria-label="Ilustração animada do Dudu balançando na cadeira">
+                            <circle cx="120" cy="95" r="70" fill="#E7F2FA" opacity="0.8"/>
+                            <g class="animate-pop-1"><text x="52" y="55" font-size="18">❓</text></g>
+                            <g class="animate-pop-2"><text x="172" y="48" font-size="18">🍼</text></g>
+                            <g class="animate-pop-3"><text x="160" y="78" font-size="16">❤️</text></g>
+
+                            <!-- Base da cadeira -->
+                            <rect x="108" y="160" width="24" height="10" rx="3" fill="#4A3B32"/>
+                            <path d="M88 176 L152 176" stroke="#4A3B32" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="90" cy="180" r="4" fill="#756054"/>
+                            <circle cx="150" cy="180" r="4" fill="#756054"/>
+
+                            <!-- Corpo animado balançando -->
+                            <g class="animate-dad-rock">
+                                <rect x="78" y="58" width="84" height="92" rx="22" fill="#9EC5E5"/>
+                                <rect x="88" y="68" width="64" height="72" rx="16" fill="#B5D4EE"/>
+                                <path d="M90 148 C90 112, 150 112, 150 148 Z" fill="#D97B66"/>
+                                <circle cx="120" cy="95" r="24" fill="#F2C6A0"/>
+                                <path d="M96 92 C94 68, 146 68, 144 92 C136 80, 108 80, 96 92 Z" fill="#4A3B32"/>
+                                <path d="M107 88 Q112 84 116 88" stroke="#4A3B32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <path d="M124 88 Q129 84 133 88" stroke="#4A3B32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <circle cx="112" cy="94" r="3" fill="#4A3B32"/>
+                                <circle cx="128" cy="94" r="3" fill="#4A3B32"/>
+                                <circle cx="105" cy="100" r="3.5" fill="#F7A894" opacity="0.6"/>
+                                <circle cx="135" cy="100" r="3.5" fill="#F7A894" opacity="0.6"/>
+                                <path d="M112 103 Q120 112 128 103" stroke="#4A3B32" stroke-width="2.5" fill="#FFF" stroke-linecap="round"/>
+                                <path d="M142 126 Q158 128 158 140" stroke="#F2C6A0" stroke-width="10" stroke-linecap="round" fill="none"/>
+                                <rect x="150" y="126" width="16" height="16" rx="3" fill="#F6D58E" stroke="#4A3B32" stroke-width="1.5"/>
+                                <path d="M166 130 Q171 134 166 138" stroke="#4A3B32" stroke-width="2" fill="none"/>
+                                <path d="M155 122 Q153 118 156 114" stroke="#756054" stroke-width="1.5" fill="none" stroke-linecap="round" class="animate-steam"/>
+                                <path d="M161 122 Q163 118 160 114" stroke="#756054" stroke-width="1.5" fill="none" stroke-linecap="round" class="animate-steam" style="animation-delay: 0.6s"/>
+                                <rect x="74" y="144" width="92" height="18" rx="9" fill="#4A3B32"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-cocoa">Dudu na Cadeira</h3>
+                    <p class="text-sm text-cocoa-light mt-1.5 leading-relaxed">
+                        Balancinho tranquilo tentando assimilar a notícia, tomando café e pesquisando: <em>"como trocar fralda sem entrar em pânico"</em> 😅☕
+                    </p>
+                </div>
+
+                <!-- Quadrinho 2: Miqueli na correria -->
+                <div class="bg-white rounded-[2rem] p-5 sm:p-6 shadow-lg shadow-cocoa/5 border-2 border-mint-light flex flex-col items-center text-center">
+                    <div class="w-full max-w-[260px] aspect-[4/3] bg-cream rounded-2xl mb-4 overflow-hidden relative border border-mint/30">
+                        <svg viewBox="0 0 240 190" class="w-full h-full" aria-label="Ilustração animada da Miqueli na correria do dia a dia">
+                            <circle cx="120" cy="95" r="70" fill="#FDECE1" opacity="0.8"/>
+                            <g class="animate-pop-1"><text x="44" y="65" font-size="18">✅</text></g>
+                            <g class="animate-pop-2"><text x="176" y="60" font-size="18">✨</text></g>
+                            <g class="animate-pop-3"><text x="165" y="110" font-size="16">💖</text></g>
+                            <g class="animate-pop-2" style="animation-delay: 1.4s"><text x="46" y="115" font-size="16">📋</text></g>
+
+                            <g class="animate-mom-bounce">
+                                <circle cx="120" cy="86" r="30" fill="#5B3A29"/>
+                                <path d="M88 158 L100 112 L140 112 L152 158 Z" fill="#8FC1B5"/>
+                                <circle cx="120" cy="142" r="19" fill="#8FC1B5"/>
+                                <text x="111" y="147" font-size="15">💛</text>
+                                <path d="M98 118 Q76 105 70 88" stroke="#F2C6A0" stroke-width="9" stroke-linecap="round" fill="none"/>
+                                <path d="M142 118 Q164 115 166 130" stroke="#F2C6A0" stroke-width="9" stroke-linecap="round" fill="none"/>
+                                <rect x="158" y="122" width="18" height="22" rx="3" fill="#FFF" stroke="#4A3B32" stroke-width="1.5"/>
+                                <line x1="162" y1="128" x2="172" y2="128" stroke="#8FC1B5" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="162" y1="133" x2="170" y2="133" stroke="#8FC1B5" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="162" y1="138" x2="172" y2="138" stroke="#D97B66" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="120" cy="90" r="23" fill="#F2C6A0"/>
+                                <path d="M96 86 C100 66, 140 66, 144 86 C132 76, 108 76, 96 86 Z" fill="#5B3A29"/>
+                                <circle cx="112" cy="90" r="3" fill="#4A3B32"/>
+                                <circle cx="128" cy="90" r="3" fill="#4A3B32"/>
+                                <circle cx="105" cy="96" r="3.5" fill="#F7A894" opacity="0.65"/>
+                                <circle cx="135" cy="96" r="3.5" fill="#F7A894" opacity="0.65"/>
+                                <path d="M113 98 Q120 105 127 98" stroke="#4A3B32" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <text x="110" y="56" font-size="18">⭐</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-cocoa">Miqueli na Correria</h3>
+                    <p class="text-sm text-cocoa-light mt-1.5 leading-relaxed">
+                        No modo super-heroína resolvendo mil coisas ao mesmo tempo, cheia de energia, amor e já organizando tudo! 💪✨
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. AVISO SINCERO E BEM-HUMORADO DO PAPAI -->
+        <section class="bg-gradient-to-br from-warm-yellow/35 via-white to-peach-light rounded-[2rem] p-6 sm:p-8 border-2 border-warm-yellow/60 shadow-md">
+            <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                <div class="text-4xl sm:text-5xl bg-white w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center shadow-sm shrink-0">
+                    😅
+                </div>
+                <div class="space-y-2 flex-1">
+                    <h3 class="text-xl sm:text-2xl font-bold text-cocoa">Aviso oficial: Tenham paciência com o Dudu!</h3>
+                    <p class="text-sm sm:text-base text-cocoa-light leading-relaxed">
+                        Vou ser 100% honesto com vocês: eu não tenho <strong class="text-cocoa">nenhuma experiência com crianças</strong>! Então me deem um desconto nos próximos meses 😅 Mas uma coisa é certa: a vinda desse bebê deixou eu e a Miqueli imensamente felizes, e eu vou dar o meu melhor todos os dias!
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white/85 rounded-2xl p-4">
+                    <div class="flex justify-between text-xs sm:text-sm font-bold text-cocoa mb-2">
+                        <span>Experiência com crianças</span>
+                        <span class="text-terracotta">0% 😅</span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-terracotta rounded-full w-[5%]"></div>
+                    </div>
+                </div>
+                <div class="bg-white/85 rounded-2xl p-4">
+                    <div class="flex justify-between text-xs sm:text-sm font-bold text-cocoa mb-2">
+                        <span>Amor e vontade de aprender</span>
+                        <span class="text-mint">1000% ❤️</span>
+                    </div>
+                    <div class="w-full h-3 bg-mint-light rounded-full overflow-hidden">
+                        <div class="h-full bg-mint progress-stripe rounded-full w-full"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. CONTAGEM REGRESSIVA / SEMANAS DE GESTAÇÃO -->
+        <section class="bg-white/95 rounded-[2rem] p-6 sm:p-8 shadow-lg shadow-cocoa/5 border-2 border-babyblue/40 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-sky-700 bg-babyblue-light px-3 py-1 rounded-full">Contagem Regressiva</span>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-2">Nossa jornada até o grande dia</h2>
+                </div>
+                <div class="bg-peach-light px-4 py-2 rounded-2xl text-center sm:text-right border border-peach/50">
+                    <p class="text-xs font-bold text-cocoa-light">Faltam aproximadamente</p>
+                    <p id="daysLeftText" class="text-2xl font-display font-bold text-terracotta">-- dias</p>
+                </div>
+            </div>
+
+            <!-- Barra de progresso -->
+            <div class="space-y-2">
+                <div class="flex justify-between text-sm font-bold text-cocoa">
+                    <span id="currentWeekText">Semana 12 de 40</span>
+                    <span id="progressPercentText" class="text-sky-700">30%</span>
+                </div>
+                <div class="w-full h-6 bg-babyblue-light rounded-full overflow-hidden p-1 shadow-inner">
+                    <div
+                        id="gestationBar"
+                        class="h-full bg-gradient-to-r from-babyblue via-mint to-peach progress-stripe rounded-full transition-all duration-700 flex items-center justify-end pr-2"
+                        style="width: 30%;"
+                    >
+                        <span class="text-xs">👶</span>
+                    </div>
+                </div>
+                <div class="flex justify-between text-[11px] font-semibold text-cocoa-light px-1">
+                    <span>Início</span>
+                    <span>20 sem.</span>
+                    <span>40 sem. (Chegada!)</span>
+                </div>
+            </div>
+            <p class="text-xs text-cocoa-light text-center">
+                *Valores iniciais de exemplo — você pode alterar o número de semanas facilmente no topo do código!
+            </p>
+        </section>
+
+        <!-- 5. NOSSA LINHA DO TEMPO (Quase 8 anos) -->
+        <section class="space-y-6">
+            <div class="text-center">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta bg-peach-light px-3 py-1 rounded-full">Nossa História</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-2">Quase 8 anos de muito amor</h2>
+            </div>
+
+            <div class="relative bg-white/90 rounded-[2rem] p-6 sm:p-8 shadow-lg shadow-cocoa/5 border-2 border-peach/30">
+                <div class="space-y-6">
+                    <!-- Marco 1 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-peach-light border border-peach flex items-center justify-center text-2xl shrink-0">💫</div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-cocoa">O Começo de Tudo</h3>
+                            <p class="text-sm text-cocoa-light">Quando nossos caminhos se cruzaram e a gente mal imaginava a história linda que ia construir junto.</p>
+                        </div>
+                    </div>
+                    <!-- Marco 2 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-mint-light border border-mint/60 flex items-center justify-center text-2xl shrink-0">🤝</div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-cocoa">Parceria & Crescimento</h3>
+                            <p class="text-sm text-cocoa-light">Rimos muito, enfrentamos desafios lado a lado, crescemos juntos e aprendemos a ser o porto seguro um do outro.</p>
+                        </div>
+                    </div>
+                    <!-- Marco 3 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-babyblue-light border border-babyblue/70 flex items-center justify-center text-2xl shrink-0">🏡</div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-cocoa">Quase 8 Anos de História</h3>
+                            <p class="text-sm text-cocoa-light">Uma vida cheia de planos, cumplicidade e o apoio incrível das duas famílias que a gente tanto ama.</p>
+                        </div>
+                    </div>
+                    <!-- Marco 4 -->
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-warm-yellow/40 border border-warm-yellow flex items-center justify-center text-2xl shrink-0 animate-pulse-soft">👶</div>
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-terracotta">Capítulo Novo: Nosso Bebê!</h3>
+                            <p class="text-sm text-cocoa-light">O capítulo mais especial, emocionante e esperado da nossa história está apenas começando!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. MENSAGENS PERSONALIZADAS INTERATIVAS (ABAS) -->
+        <section class="space-y-6">
+            <div class="text-center">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta bg-peach-light px-3 py-1 rounded-full">Escolha seu recado</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-2">Mensagens Especiais para a Família 💌</h2>
+                <p class="text-sm sm:text-base text-cocoa-light mt-1">Toque nos botões abaixo para ler a mensagem feita pra você:</p>
+            </div>
+
+            <!-- Botões/Abas -->
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" role="tablist">
+                <button onclick="selectFamilyTab('vovo_f')" id="tab-vovo_f" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👵 Vovó
+                </button>
+                <button onclick="selectFamilyTab('vovo_m')" id="tab-vovo_m" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👴 Vovô
+                </button>
+                <button onclick="selectFamilyTab('tios')" id="tab-tios" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    🥳 Tios e Tias
+                </button>
+                <button onclick="selectFamilyTab('biza')" id="tab-biza" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👑 Biza
+                </button>
+                <button onclick="selectFamilyTab('familia')" id="tab-familia" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    🏡 Família Toda
+                </button>
+            </div>
+
+            <!-- Card da mensagem ativa -->
+            <div id="familyMessageCard" class="animate-fade-up bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-cocoa/5 border-4 border-peach/40 text-center space-y-4">
+                <div id="tabEmoji" class="text-5xl"></div>
+                <h3 id="tabTitle" class="text-2xl sm:text-3xl font-bold text-cocoa"></h3>
+                <div class="w-16 h-1.5 bg-warm-yellow rounded-full mx-auto"></div>
+                <p id="tabMessage" class="text-base sm:text-lg text-cocoa-light leading-relaxed max-w-2xl mx-auto"></p>
+                <p id="tabSign" class="text-sm font-bold text-terracotta pt-1"></p>
+            </div>
+        </section>
+
+        <!-- 7. BOLÃO DA FAMÍLIA INTERATIVO -->
+        <section class="space-y-6">
+            <div class="text-center">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-mint bg-mint-light px-3 py-1 rounded-full">Apostas abertas</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-2">Bolão da Família 🎲</h2>
+                <p class="text-sm sm:text-base text-cocoa-light mt-1">Deixe seu palpite! Os votos ficam salvos aqui no navegador.</p>
+            </div>
+
+            <div class="bg-white rounded-[2rem] p-6 sm:p-8 shadow-lg shadow-cocoa/5 border-2 border-mint/40 space-y-6">
+                <!-- Placar ao vivo -->
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-babyblue-light border-2 border-babyblue/50 rounded-2xl p-4 text-center">
+                        <span class="text-3xl">💙</span>
+                        <p class="font-display font-bold text-sky-800 text-lg mt-1">Menino</p>
+                        <p id="boyCount" class="text-3xl font-display font-bold text-cocoa">0</p>
+                    </div>
+                    <div class="bg-peach-light border-2 border-peach rounded-2xl p-4 text-center">
+                        <span class="text-3xl">💖</span>
+                        <p class="font-display font-bold text-terracotta text-lg mt-1">Menina</p>
+                        <p id="girlCount" class="text-3xl font-display font-bold text-cocoa">0</p>
+                    </div>
+                </div>
+
+                <!-- Formulário de palpite -->
+                <form id="betForm" onsubmit="submitBet(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa mb-1">Seu nome *</label>
+                        <input
+                            type="text"
+                            id="betVoter"
+                            required
+                            placeholder="Ex: Tio João"
+                            class="w-full px-4 py-3 rounded-xl bg-cream border-2 border-peach/40 focus:border-terracotta focus:outline-none text-sm"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa mb-1">Acha que vem... *</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="betGender" value="Menino" checked class="peer sr-only">
+                                <div class="text-center py-2.5 rounded-xl border-2 border-babyblue/50 bg-babyblue-light/50 peer-checked:bg-babyblue peer-checked:text-white font-bold text-sm transition">
+                                    💙 Menino
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="betGender" value="Menina" class="peer sr-only">
+                                <div class="text-center py-2.5 rounded-xl border-2 border-peach bg-peach-light/50 peer-checked:bg-terracotta peer-checked:text-white font-bold text-sm transition">
+                                    💖 Menina
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa mb-1">Palpite de nome</label>
+                        <input
+                            type="text"
+                            id="betBabyName"
+                            placeholder="Ex: Theo ou Helena"
+                            class="w-full px-4 py-3 rounded-xl bg-cream border-2 border-peach/40 focus:border-terracotta focus:outline-none text-sm"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-cocoa mb-1">Palpite de data</label>
+                        <input
+                            type="date"
+                            id="betDate"
+                            class="w-full px-4 py-3 rounded-xl bg-cream border-2 border-peach/40 focus:border-terracotta focus:outline-none text-sm"
+                        >
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <button
+                            type="submit"
+                            class="w-full bg-mint hover:opacity-90 active:scale-[0.98] text-white font-display font-bold text-base py-3.5 rounded-full shadow-md transition cursor-pointer"
+                        >
+                            Registrar meu palpite! ✨
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Feedback visual (sem alert) -->
+                <div id="betFeedback" class="hidden text-center text-sm font-bold text-mint bg-mint-light py-2.5 px-4 rounded-xl">
+                    Palpite salvo com sucesso! 🎉
+                </div>
+
+                <!-- Lista de palpites -->
+                <div class="space-y-3 pt-2 border-t border-peach/30">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-display font-bold text-cocoa text-base">Palpites registrados</h3>
+                        <button onclick="clearBets()" class="text-xs text-cocoa-light hover:text-terracotta underline cursor-pointer">
+                            Limpar lista
+                        </button>
+                    </div>
+                    <div id="betsList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                        <!-- Renderizado via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. BOTÃO WHATSAPP -->
+        <section class="text-center bg-gradient-to-r from-mint-light via-white to-babyblue-light rounded-[2rem] p-6 sm:p-8 border-2 border-mint/40 shadow-md space-y-4">
+            <h2 class="text-2xl sm:text-3xl font-bold text-cocoa">Manda um oi pra gente! 💬</h2>
+            <p class="text-sm sm:text-base text-cocoa-light max-w-xl mx-auto">
+                Clica no botão abaixo para abrir o WhatsApp com uma mensagem já prontinha pra mandar os parabéns pro Dudu e pra Miqueli!
+            </p>
+            <a
+                id="whatsappBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] active:scale-95 text-white font-display font-semibold text-lg px-8 py-4 rounded-full shadow-lg transition-all"
+            >
+                <span class="text-2xl">💚</span>
+                <span>Mandar um Parabéns no WhatsApp</span>
+            </a>
+        </section>
+
+        <!-- 9. RODAPÉ -->
+        <footer class="text-center pt-6 pb-4 space-y-2 border-t border-peach/40">
+            <p class="font-display font-semibold text-lg sm:text-xl text-cocoa">
+                Com todo o amor do mundo,
+                <br class="sm:hidden">
+                <span class="text-terracotta">Dudu & Miqueli</span> (e o nosso bebê) 💛
+            </p>
+            <p class="text-xs sm:text-sm text-cocoa-light">
+                Quase 8 anos de história • E o capítulo mais bonito está só começando!
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        /* =========================================================
+         * CONFIGURAÇÕES RÁPIDAS (Edite aqui quando quiser!)
+         * ========================================================= */
+        const CURRENT_WEEK = 12; // Semana atual de gestação (exemplo inicial: 12)
+        const TOTAL_WEEKS = 40;  // Duração média da gestação em semanas
+        const WHATSAPP_NUMBER = '5511999999999'; // Troque pelo seu número (DDI + DDD + número)
+        const WHATSAPP_MESSAGE = 'Oi Dudu e Miqueli! Vi o site do bebê e já estou morrendo de amor!';
+
+        /* =========================================================
+         * 1. CONTAGEM REGRESSIVA / SEMANAS
+         * ========================================================= */
+        function initGestationBar() {
+            const clampedWeek = Math.max(0, Math.min(CURRENT_WEEK, TOTAL_WEEKS));
+            const percent = Math.round((clampedWeek / TOTAL_WEEKS) * 100);
+            const daysLeft = Math.max(0, (TOTAL_WEEKS - clampedWeek) * 7);
+
+            document.getElementById('currentWeekText').textContent = `Semana ${clampedWeek} de ${TOTAL_WEEKS}`;
+            document.getElementById('progressPercentText').textContent = `${percent}%`;
+            document.getElementById('daysLeftText').textContent = `~${daysLeft} dias`;
+            document.getElementById('gestationBar').style.width = `${Math.max(percent, 8)}%`;
+        }
+
+        /* =========================================================
+         * 2. CONFIGURAÇÃO DO LINK DE WHATSAPP
+         * ========================================================= */
+        function initWhatsAppLink() {
+            const encodedMsg = encodeURIComponent(WHATSAPP_MESSAGE);
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+            document.getElementById('whatsappBtn').setAttribute('href', url);
+        }
+
+        /* =========================================================
+         * 3. CONFETE
+         * ========================================================= */
+        function celebrate() {
+            const colors = ['#D97B66', '#8FC1B5', '#9EC5E5', '#F6D58E', '#F7C5A8', '#FFFFFF'];
+            confetti({
+                particleCount: 95,
+                spread: 78,
+                origin: { y: 0.6 },
+                colors
+            });
+            setTimeout(() => {
+                confetti({ particleCount: 50, angle: 60, spread: 55, origin: { x: 0 }, colors });
+                confetti({ particleCount: 50, angle: 120, spread: 55, origin: { x: 1 }, colors });
+            }, 180);
+        }
+
+        /* =========================================================
+         * 4. MENSAGENS PERSONALIZADAS (ABAS)
+         * ========================================================= */
+        const familyMessages = {
+            vovo_f: {
+                emoji: '👵💗',
+                title: 'Para a Vovó!',
+                message: 'Vovó, já pode ir preparando o colo mais quentinho do mundo e aquele jeitinho mágico que só você tem! A gente vai precisar muito das suas dicas, da sua sabedoria e da sua paciência (principalmente com o Dudu que é pai de primeira viagem 😅). Pode estragar o netinho(a) com muito carinho, viu? A gente te ama demais!',
+                sign: 'Com amor, do Dudu, da Miqueli e do seu futuro grudinho!'
+            },
+            vovo_m: {
+                emoji: '👴💙',
+                title: 'Para o Vovô!',
+                message: 'Vovô, prepara o coração porque vem aí o(a) seu/sua maior parceiro(a) de risadas, histórias e aventuras! Tenho certeza de que esse neném vai ter muita sorte de ter você como exemplo e companheiro. Obrigado por todo o apoio nessa nossa caminhada de quase 8 anos. Vai ser incrível ver você babando pelo(a) netinho(a)!',
+                sign: 'Com amor, do Dudu, da Miqueli e do seu novo parceiro(a)!'
+            },
+            tios: {
+                emoji: '🥳🍼',
+                title: 'Para os Tios e Tias!',
+                message: 'Atenção, tios e tias: já podem ir treinando a coordenação motora, o fôlego e a criatividade porque a escala de babá está oficialmente aberta! 😂 Brincadeiras à parte, a gente sabe que o nosso neném vai crescer cercado de amor, bagunça boa e gente incrível. Obrigado por estarem sempre por perto!',
+                sign: 'Com carinho, do Dudu e da Miqueli (que vão precisar de folga às vezes haha)!'
+            },
+            biza: {
+                emoji: '👑✨',
+                title: 'Para a Biza!',
+                message: 'Biza, que privilégio imenso e que bênção saber que o nosso neném vai ter a sorte de conhecer você e receber tanto amor de mais uma geração! Sua história, sua força e o seu carinho são o maior tesouro da nossa família. Muito obrigado por todo o amor que nos trouxe até aqui!',
+                sign: 'Um beijo enorme e muito carinho do Dudu, da Miqueli e do bebê!'
+            },
+            familia: {
+                emoji: '🏡💛',
+                title: 'Para Toda a Família!',
+                message: 'Tanto a família do Dudu quanto a família da Miqueli: vocês acompanharam a nossa história por quase 8 anos, nos apoiaram, torceram e riram com a gente. Agora, esse amor transbordou e virou vida! Esse neném ainda nem chegou e já é a criança mais amada e esperada do mundo. Obrigado por fazerem parte do nosso sonho!',
+                sign: 'Com todo o amor do mundo, Dudu, Miqueli & Nosso Bebê!'
+            }
+        };
+
+        function selectFamilyTab(key) {
+            const data = familyMessages[key];
+            if (!data) return;
+
+            // Atualiza estilo das abas
+            document.querySelectorAll('.family-tab').forEach(btn => {
+                btn.className = 'family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 border-peach/50 bg-white text-cocoa hover:bg-peach-light transition-all cursor-pointer';
+            });
+            const activeBtn = document.getElementById(`tab-${key}`);
+            if (activeBtn) {
+                activeBtn.className = 'family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 border-terracotta bg-terracotta text-white shadow-md scale-105 transition-all cursor-pointer';
+            }
+
+            // Atualiza conteúdo do card com animação suave
+            const card = document.getElementById('familyMessageCard');
+            card.classList.remove('animate-fade-up');
+            void card.offsetWidth;
+            card.classList.add('animate-fade-up');
+
+            document.getElementById('tabEmoji').textContent = data.emoji;
+            document.getElementById('tabTitle').textContent = data.title;
+            document.getElementById('tabMessage').textContent = data.message;
+            document.getElementById('tabSign').textContent = data.sign;
+        }
+
+        /* =========================================================
+         * 5. BOLÃO DA FAMÍLIA (localStorage)
+         * ========================================================= */
+        const BETS_KEY = 'dudu_miqueli_baby_bets_v1';
+
+        function getBets() {
+            try {
+                const raw = localStorage.getItem(BETS_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveBets(bets) {
+            try {
+                localStorage.setItem(BETS_KEY, JSON.stringify(bets));
+            } catch (e) {
+                console.warn('Não foi possível salvar no localStorage:', e);
+            }
+        }
+
+        function formatDateBR(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function renderBets() {
+            const bets = getBets();
+            const boys = bets.filter(b => b.gender === 'Menino').length;
+            const girls = bets.filter(b => b.gender === 'Menina').length;
+
+            document.getElementById('boyCount').textContent = boys;
+            document.getElementById('girlCount').textContent = girls;
+
+            const listEl = document.getElementById('betsList');
+            if (bets.length === 0) {
+                listEl.innerHTML = `<p class="text-center text-sm text-cocoa-light py-4">Nenhum palpite ainda. Seja o primeiro a apostar! 😄</p>`;
+                return;
+            }
+
+            listEl.innerHTML = bets.map(bet => {
+                const isBoy = bet.gender === 'Menino';
+                const badgeClass = isBoy
+                    ? 'bg-babyblue-light text-sky-800 border-babyblue/50'
+                    : 'bg-peach-light text-terracotta border-peach';
+                const icon = isBoy ? '💙' : '💖';
+                const extras = [
+                    bet.babyName ? `Nome: <strong>${escapeHtml(bet.babyName)}</strong>` : '',
+                    bet.date ? `Data: <strong>${formatDateBR(bet.date)}</strong>` : ''
+                ].filter(Boolean).join(' • ');
+
+                return `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-cream rounded-xl p-3 border border-peach/30">
+                        <div>
+                            <p class="font-bold text-sm text-cocoa">${escapeHtml(bet.voter)}</p>
+                            ${extras ? `<p class="text-xs text-cocoa-light">${extras}</p>` : ''}
+                        </div>
+                        <span class="self-start sm:self-center text-xs font-bold px-3 py-1 rounded-full border ${badgeClass}">
+                            ${icon} ${bet.gender}
+                        </span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function submitBet(event) {
+            event.preventDefault();
+            const voter = document.getElementById('betVoter').value.trim();
+            const gender = document.querySelector('input[name="betGender"]:checked').value;
+            const babyName = document.getElementById('betBabyName').value.trim();
+            const date = document.getElementById('betDate').value;
+
+            if (!voter) return;
+
+            const bets = getBets();
+            bets.unshift({ voter, gender, babyName, date, createdAt: Date.now() });
+            saveBets(bets);
+            renderBets();
+
+            document.getElementById('betForm').reset();
+            const fb = document.getElementById('betFeedback');
+            fb.classList.remove('hidden');
+            setTimeout(() => fb.classList.add('hidden'), 3000);
+
+            confetti({
+                particleCount: 40,
+                spread: 60,
+                origin: { y: 0.7 },
+                colors: gender === 'Menino' ? ['#9EC5E5', '#FFFFFF', '#F6D58E'] : ['#F7C5A8', '#D97B66', '#FFFFFF']
+            });
+        }
+
+        function clearBets() {
+            saveBets([]);
+            renderBets();
+        }
+
+        /* =========================================================
+         * 6. MÚSICA SUAVE (CAIXINHA DE MÚSICA VIA WEB AUDIO API)
+         * ========================================================= */
+        let audioCtx = null;
+        let musicInterval = null;
+        let isMusicPlaying = false;
+        let noteIndex = 0;
+
+        // Melodia suave de caixinha de música (frequências em Hz)
+        const lullabyNotes = [
+            523.25, 659.25, 783.99, 659.25, // C5 E5 G5 E5
+            587.33, 698.46, 880.00, 698.46, // D5 F5 A5 F5
+            523.25, 659.25, 783.99, 1046.50, // C5 E5 G5 C6
+            880.00, 783.99, 659.25, 587.33  // A5 G5 E5 D5
+        ];
+
+        function playMusicBoxNote(freq) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(0.07, now + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 1.15);
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('musicIcon');
+            const label = document.getElementById('musicLabel');
+
+            if (!isMusicPlaying) {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                    isMusicPlaying = true;
+                    icon.textContent = '🎵';
+                    label.textContent = 'Música: On';
+
+                    playMusicBoxNote(lullabyNotes[noteIndex]);
+                    noteIndex = (noteIndex + 1) % lullabyNotes.length;
+
+                    musicInterval = setInterval(() => {
+                        playMusicBoxNote(lullabyNotes[noteIndex]);
+                        noteIndex = (noteIndex + 1) % lullabyNotes.length;
+                    }, 620);
+                } catch (e) {
+                    console.warn('Áudio não suportado neste navegador:', e);
+                }
+            } else {
+                isMusicPlaying = false;
+                icon.textContent = '🔇';
+                label.textContent = 'Música: Off';
+                clearInterval(musicInterval);
+                musicInterval = null;
+            }
+        }
+
+        /* =========================================================
+         * INICIALIZAÇÃO
+         * ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            initGestationBar();
+            initWhatsAppLink();
+            selectFamilyTab('vovo_f');
+            renderBets();
+        });
+    </script>
+</body>
+</html>
