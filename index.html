@@ -149,7 +149,7 @@
     </div>
 
     <!-- Container Principal -->
-    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-16 pb-10 sm:py-12 space-y-12 sm:space-y-16">
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-10 sm:pb-12 space-y-10 sm:space-y-12">
 
         <!-- 1. HERO / APRESENTAÇÃO -->
         <header class="text-center bg-white/90 backdrop-blur-sm rounded-[2rem] p-6 sm:p-10 shadow-xl shadow-cocoa/5 border-4 border-white">
@@ -179,6 +179,41 @@
             </button>
             <p class="text-xs text-cocoa-light/80 mt-3">Clique quantas vezes quiser para comemorar com a gente! 😄</p>
         </header>
+
+        <!-- MENSAGENS PERSONALIZADAS INTERATIVAS (ABAS) -->
+        <section class="space-y-4">
+            <div class="text-center">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta bg-peach-light px-3 py-1 rounded-full">Escolha seu recado</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-2">Mensagens Especiais para a Família 💌</h2>
+                <p class="text-sm sm:text-base text-cocoa-light mt-1">Toque nos botões abaixo para ler a mensagem feita pra você:</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" role="tablist">
+                <button onclick="selectFamilyTab('vovo_f')" id="tab-vovo_f" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👵 Vovó
+                </button>
+                <button onclick="selectFamilyTab('vovo_m')" id="tab-vovo_m" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👴 Vovô
+                </button>
+                <button onclick="selectFamilyTab('tios')" id="tab-tios" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    🥳 Tios e Tias
+                </button>
+                <button onclick="selectFamilyTab('biza')" id="tab-biza" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    👑 Biza
+                </button>
+                <button onclick="selectFamilyTab('familia')" id="tab-familia" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                    🏡 Família Toda
+                </button>
+            </div>
+
+            <div id="familyMessageCard" role="tabpanel" aria-live="polite" class="animate-fade-up bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-cocoa/5 border-4 border-peach/40 text-center space-y-4">
+                <div id="tabEmoji" class="text-5xl"></div>
+                <h3 id="tabTitle" class="text-2xl sm:text-3xl font-bold text-cocoa"></h3>
+                <div class="w-16 h-1.5 bg-warm-yellow rounded-full mx-auto"></div>
+                <p id="tabMessage" class="text-base sm:text-lg text-cocoa-light leading-relaxed max-w-2xl mx-auto whitespace-pre-line"></p>
+                <p id="tabSign" class="text-sm font-bold text-terracotta pt-1"></p>
+            </div>
+        </section>
 
         <!-- 2. CENA ANIMADA: OS FUTUROS PAPAIS NO DIA A DIA -->
         <section class="space-y-6">
@@ -390,43 +425,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- 6. MENSAGENS PERSONALIZADAS INTERATIVAS (ABAS) -->
-        <section class="space-y-6">
-            <div class="text-center">
-                <span class="text-xs font-extrabold uppercase tracking-widest text-terracotta bg-peach-light px-3 py-1 rounded-full">Escolha seu recado</span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-cocoa mt-2">Mensagens Especiais para a Família 💌</h2>
-                <p class="text-sm sm:text-base text-cocoa-light mt-1">Toque nos botões abaixo para ler a mensagem feita pra você:</p>
-            </div>
-
-            <!-- Botões/Abas -->
-            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" role="tablist">
-                <button onclick="selectFamilyTab('vovo_f')" id="tab-vovo_f" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
-                    👵 Vovó
-                </button>
-                <button onclick="selectFamilyTab('vovo_m')" id="tab-vovo_m" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
-                    👴 Vovô
-                </button>
-                <button onclick="selectFamilyTab('tios')" id="tab-tios" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
-                    🥳 Tios e Tias
-                </button>
-                <button onclick="selectFamilyTab('biza')" id="tab-biza" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
-                    👑 Biza
-                </button>
-                <button onclick="selectFamilyTab('familia')" id="tab-familia" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
-                    🏡 Família Toda
-                </button>
-            </div>
-
-            <!-- Card da mensagem ativa -->
-            <div id="familyMessageCard" role="tabpanel" aria-live="polite" class="animate-fade-up bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-cocoa/5 border-4 border-peach/40 text-center space-y-4">
-                <div id="tabEmoji" class="text-5xl"></div>
-                <h3 id="tabTitle" class="text-2xl sm:text-3xl font-bold text-cocoa"></h3>
-                <div class="w-16 h-1.5 bg-warm-yellow rounded-full mx-auto"></div>
-                <p id="tabMessage" class="text-base sm:text-lg text-cocoa-light leading-relaxed max-w-2xl mx-auto whitespace-pre-line"></p>
-                <p id="tabSign" class="text-sm font-bold text-terracotta pt-1"></p>
             </div>
         </section>
 
