@@ -403,25 +403,25 @@
 
             <!-- Botões/Abas -->
             <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3" role="tablist">
-                <button onclick="selectFamilyTab('vovo_f')" id="tab-vovo_f" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                <button onclick="selectFamilyTab('vovo_f')" id="tab-vovo_f" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
                     👵 Vovó
                 </button>
-                <button onclick="selectFamilyTab('vovo_m')" id="tab-vovo_m" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                <button onclick="selectFamilyTab('vovo_m')" id="tab-vovo_m" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
                     👴 Vovô
                 </button>
-                <button onclick="selectFamilyTab('tios')" id="tab-tios" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                <button onclick="selectFamilyTab('tios')" id="tab-tios" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
                     🥳 Tios e Tias
                 </button>
-                <button onclick="selectFamilyTab('biza')" id="tab-biza" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                <button onclick="selectFamilyTab('biza')" id="tab-biza" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
                     👑 Biza
                 </button>
-                <button onclick="selectFamilyTab('familia')" id="tab-familia" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
+                <button onclick="selectFamilyTab('familia')" id="tab-familia" role="tab" aria-controls="familyMessageCard" aria-selected="false" class="family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 transition-all cursor-pointer">
                     🏡 Família Toda
                 </button>
             </div>
 
             <!-- Card da mensagem ativa -->
-            <div id="familyMessageCard" class="animate-fade-up bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-cocoa/5 border-4 border-peach/40 text-center space-y-4">
+            <div id="familyMessageCard" role="tabpanel" aria-live="polite" class="animate-fade-up bg-white rounded-[2rem] p-6 sm:p-8 shadow-xl shadow-cocoa/5 border-4 border-peach/40 text-center space-y-4">
                 <div id="tabEmoji" class="text-5xl"></div>
                 <h3 id="tabTitle" class="text-2xl sm:text-3xl font-bold text-cocoa"></h3>
                 <div class="w-16 h-1.5 bg-warm-yellow rounded-full mx-auto"></div>
@@ -570,7 +570,7 @@
          * ========================================================= */
         const CURRENT_WEEK = 12; // Semana atual de gestação (exemplo inicial: 12)
         const TOTAL_WEEKS = 40;  // Duração média da gestação em semanas
-        const WHATSAPP_NUMBER = '5511999999999'; // Troque pelo seu número (DDI + DDD + número)
+        const WHATSAPP_NUMBER = ''; // Opcional: informe DDI + DDD + número (ex.: 5511987654321)
         const WHATSAPP_MESSAGE = 'Oi Dudu e Miqueli! Vi o site do bebê e já estou morrendo de amor!';
 
         /* =========================================================
@@ -592,7 +592,10 @@
          * ========================================================= */
         function initWhatsAppLink() {
             const encodedMsg = encodeURIComponent(WHATSAPP_MESSAGE);
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMsg}`;
+            const number = WHATSAPP_NUMBER.replace(/\D/g, '');
+            const url = number
+                ? `https://wa.me/${number}?text=${encodedMsg}`
+                : `https://wa.me/?text=${encodedMsg}`;
             document.getElementById('whatsappBtn').setAttribute('href', url);
         }
 
@@ -600,6 +603,7 @@
          * 3. CONFETE
          * ========================================================= */
         function celebrate() {
+            if (typeof confetti !== 'function') return;
             const colors = ['#D97B66', '#8FC1B5', '#9EC5E5', '#F6D58E', '#F7C5A8', '#FFFFFF'];
             confetti({
                 particleCount: 95,
@@ -656,10 +660,12 @@
             // Atualiza estilo das abas
             document.querySelectorAll('.family-tab').forEach(btn => {
                 btn.className = 'family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 border-peach/50 bg-white text-cocoa hover:bg-peach-light transition-all cursor-pointer';
+                btn.setAttribute('aria-selected', 'false');
             });
             const activeBtn = document.getElementById(`tab-${key}`);
             if (activeBtn) {
                 activeBtn.className = 'family-tab px-4 py-2.5 rounded-full font-display font-semibold text-sm sm:text-base border-2 border-terracotta bg-terracotta text-white shadow-md scale-105 transition-all cursor-pointer';
+                activeBtn.setAttribute('aria-selected', 'true');
             }
 
             // Atualiza conteúdo do card com animação suave
@@ -682,7 +688,8 @@
         function getBets() {
             try {
                 const raw = localStorage.getItem(BETS_KEY);
-                return raw ? JSON.parse(raw) : [];
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
             } catch (e) {
                 return [];
             }
@@ -767,15 +774,18 @@
             fb.classList.remove('hidden');
             setTimeout(() => fb.classList.add('hidden'), 3000);
 
-            confetti({
-                particleCount: 40,
-                spread: 60,
-                origin: { y: 0.7 },
-                colors: gender === 'Menino' ? ['#9EC5E5', '#FFFFFF', '#F6D58E'] : ['#F7C5A8', '#D97B66', '#FFFFFF']
-            });
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 40,
+                    spread: 60,
+                    origin: { y: 0.7 },
+                    colors: gender === 'Menino' ? ['#9EC5E5', '#FFFFFF', '#F6D58E'] : ['#F7C5A8', '#D97B66', '#FFFFFF']
+                });
+            }
         }
 
         function clearBets() {
+            if (!window.confirm('Limpar todos os palpites registrados neste navegador?')) return;
             saveBets([]);
             renderBets();
         }
